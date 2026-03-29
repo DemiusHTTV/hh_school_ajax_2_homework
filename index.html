@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лекция 2 — Домашнее задание</title>
+  <title>Drag & Drop — Домашнее задание</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Привет, мир!</h1>
-  <p>Откройте консоль браузера (F12), чтобы увидеть вывод из JavaScript.</p>
+  <main class="board" aria-label="Игровое поле drag and drop">
+    <section class="zone zone-source" data-zone="source" aria-label="Зона создания элемента">
+      <div class="zone-caption">Берём элемент</div>
+    </section>
+
+    <section class="zone zone-grid" data-zone="grid" aria-label="Зона с сеткой">
+      <div class="zone-caption">Кладём по сетке</div>
+      <div class="zone-inner" id="grid-drop" aria-live="polite"></div>
+    </section>
+
+    <section class="zone zone-free" data-zone="free" aria-label="Зона свободного размещения">
+      <div class="zone-caption">Кладём свободно</div>
+      <div class="zone-inner" id="free-drop" aria-live="polite"></div>
+    </section>
+  </main>
 
   <script src="js/main.js"></script>
 </body>

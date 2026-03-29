@@ -1,14 +1,94 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 2rem;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
+  padding: 32px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-h1 {
-  margin-top: 0;
+.board {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.zone {
+  border: 1px solid #888;
+  background: #eee;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.zone-source {
+  width: 240px;
+  height: 120px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.zone-grid,
+.zone-free {
+  width: 420px;
+  height: 360px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.zone-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.zone-grid .zone-inner {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 110px 110px;
+}
+
+.zone-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.block {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  inset: 0 auto auto 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.block.dragging {
+  cursor: grabbing;
+}
+
+.drop-target {
+  outline: 2px solid #4a8dff;
+  outline-offset: -2px;
+}
+
+@media (max-width: 1200px) {
+  .zone-grid,
+  .zone-free {
+    width: calc(50% - 12px);
+    min-width: 280px;
+  }
 }
