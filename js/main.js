@@ -52,6 +52,11 @@ const startDrag = (block, event) => {
   state.block = block;
   state.pointerId = event.pointerId;
 
+  // ensure element is in DOM before measuring (important for freshly created blocks)
+  if (!block.isConnected) {
+    document.body.append(block);
+  }
+
   const { left, top } = block.getBoundingClientRect();
   state.offsetX = event.clientX - left;
   state.offsetY = event.clientY - top;
